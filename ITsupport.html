@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniHelp IT Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ITsupport.css">
+</head>
+<body>
+
+  <!-- Smiley face, defined once and reused (big one + small avatars) -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="smiley" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="29" fill="#f7d060" stroke="#1d2b1d" stroke-width="4"/>
+      <circle cx="18" cy="38" r="5" fill="#f4a5a5" opacity=".75"/>
+      <circle cx="46" cy="38" r="5" fill="#f4a5a5" opacity=".75"/>
+      <path d="M17 26 q5 -6 10 0 M37 26 q5 -6 10 0" fill="none" stroke="#1d2b1d" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M20 38 q12 12 24 0" fill="none" stroke="#1d2b1d" stroke-width="3.8" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#eef76b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 11a8 8 0 0 0-14-4.5L4 9"/><path d="M4 4v5h5"/>
+          <path d="M4 13a8 8 0 0 0 14 4.5L20 15"/><path d="M20 20v-5h-5"/>
+        </svg>
+      </span>
+      <span class="brand-name">UniHelp IT Support</span>
+    </div>
+    <button class="signin" type="button">Sign in</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <svg class="hero-face" viewBox="0 0 64 64" aria-hidden="true"><use href="#smiley"/></svg>
+      <h1>Hi, I'm your University IT Support</h1>
+      <p>Wi-Fi, passwords, email, software: ask me anything, any time.</p>
+      <div class="chips">
+        <button class="chip" type="button" data-q="Reset my password">Reset my password</button>
+        <button class="chip" type="button" data-q="Wi-Fi not working">Wi-Fi not working</button>
+        <button class="chip" type="button" data-q="Set up university email">Set up university email</button>
+      </div>
+    </section>
+
+    <section class="chat-card" aria-label="Chat with IT Assistant">
+      <div class="chat-head">
+        <div class="status">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <div class="status-title">IT Assistant</div>
+            <div class="status-sub">Online · replies instantly</div>
+          </div>
+        </div>
+        <button class="newchat" id="newchat" type="button">⟳ New chat</button>
+      </div>
+
+      <div id="chat" aria-live="polite"></div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <input id="msg" type="text" dir="auto" placeholder="Write your message here..." aria-label="Your message">
+        <button class="send" type="submit" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="#eef76b" aria-hidden="true"><path d="M2.5 3.6 22 12 2.5 20.4l2.3-7.1 9.7-1.3-9.7-1.3z"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <section class="services">
+      <article class="service">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1b5e20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.5a10.5 10.5 0 0 1 14 0"/><path d="M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="#1b5e20"/></svg>
+        </span>
+        <h3>Wi-Fi &amp; Network</h3>
+        <p>Connect to campus Wi-Fi, VPN and eduroam in minutes.</p>
+      </article>
+      <article class="service">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1b5e20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m16 7 3 3"/><path d="m14 9 2 2"/></svg>
+        </span>
+        <h3>Accounts</h3>
+        <p>Passwords, two-factor login and email access, sorted.</p>
+      </article>
+      <article class="service">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1b5e20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </span>
+        <h3>Software</h3>
+        <p>Free licences for Office, MATLAB and more for students.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">UniHelp IT Support</div>
+    <div class="footer-links">
+      <span>Help desk: Sun–Thu, 8:00–17:00</span>
+      <a href="#">Contact</a>
+      <a href="#">Privacy</a>
+    </div>
+  </footer>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("msg");
+    const GREETING = "Hello! 👋 I can help with Wi-Fi, accounts and software. What do you need today?";
+    const AVATAR = '<span class="avatar"><svg viewBox="0 0 64 64"><use href="#smiley"/></svg></span>';
+
+    function timeNow() {
+      return new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", hour12: false});
+    }
+
+    function scrollDown() {
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    // Adds one message. Bot replies may contain HTML (<b>, <br>, <a>) from the JSON file.
+    // The user's own text is shown as plain text, so nothing they type can break the page.
+    function addMessage(text, who) {
+      const row = document.createElement("div");
+      row.className = "row " + who;
+
+      const stack = document.createElement("div");
+      stack.className = "stack";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.dir = "auto";                      // Arabic text is shown right-to-left automatically
+      if (who === "bot") bubble.innerHTML = text;
+      else bubble.textContent = text;
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = (who === "bot" ? "AI" : "You") + " · " + timeNow();
+
+      stack.append(bubble, meta);
+      if (who === "bot") row.insertAdjacentHTML("afterbegin", AVATAR);
+      row.append(stack);
+      chat.append(row);
+      scrollDown();
+    }
+
+    function showTyping() {
+      const row = document.createElement("div");
+      row.className = "row bot typing";
+      row.innerHTML = AVATAR + '<div class="bubble"><span></span><span></span><span></span></div>';
+      chat.append(row);
+      scrollDown();
+      return row;
+    }
+
+    async function send(preset) {
+      const text = (preset !== undefined ? preset : input.value).trim();
+      if (!text) return;
+      addMessage(text, "user");
+      input.value = "";
+
+      const typing = showTyping();
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({message: text})
+        });
+        if (!response.ok) throw new Error("Server error");
+        const data = await response.json();
+        await new Promise(r => setTimeout(r, 400));   // short pause so the typing dots are visible
+        typing.remove();
+        addMessage(data.reply, "bot");
+      } catch (err) {
+        typing.remove();
+        addMessage("Sorry, I can't reach the server right now. Please try again.", "bot");
+      }
+    }
+
+    function newChat() {
+      chat.innerHTML = "";
+      addMessage(GREETING, "bot");
+      input.focus();
+    }
+
+    document.getElementById("composer").addEventListener("submit", e => {
+      e.preventDefault();
+      send();
+    });
+    document.getElementById("newchat").addEventListener("click", newChat);
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => send(chip.dataset.q));
+    });
+
+    addMessage(GREETING, "bot");
+  </script>
+</body>
+</html>
